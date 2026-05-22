@@ -160,14 +160,6 @@ h2 {
   text-align: center;
 }
 
-.summary {
-  max-width: 850px;
-  margin: 0 auto 18px;
-  color: #2f2f2f;
-  font-size: 1.03rem;
-  text-align: left;
-}
-
 .abstract-block {
   margin-top: 34px;
   padding: 44px 0 48px;
@@ -240,7 +232,6 @@ footer p {
     min-height: 220px;
   }
 
-  .summary,
   .abstract-block p,
   .section p {
     text-align: left;
