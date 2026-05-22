@@ -8,11 +8,11 @@
   <meta property="og:title" content="Cascaded 2D-to-3D Multi-view Consistency">
   <meta property="og:description" content="Under-review project page for 3D Gaussian Splatting from two blurry images.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="static/images/paper-preview.png">
+  <meta property="og:image" content="static/images/teaser.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Cascaded 2D-to-3D Multi-view Consistency">
   <meta name="twitter:description" content="Under-review project page for 3D Gaussian Splatting from two blurry images.">
-  <meta name="twitter:image" content="static/images/paper-preview.png">
+  <meta name="twitter:image" content="static/images/teaser.png">
   <title>Cascaded 2D-to-3D Multi-view Consistency</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,12 +26,13 @@
         <h1>Cascaded 2D-to-3D Multi-view Consistency for 3D Gaussian Splatting from Two Blurry Images</h1>
 
         <p class="authors">
-          <span class="author">Haeyun Choi*</span>,
-          <span class="author">MinHyuk Jang*</span>,
-          <span class="author">I-Gil Kim</span>
+          <a class="author-link" href="https://haeyun-choi.github.io/" target="_blank" rel="noopener">Haeyun Choi*</a>,
+          <span>MinHyuk Jang*</span>,
+          <span>I-Gil Kim</span>
         </p>
 
         <p class="affiliation">* Equal contribution</p>
+        <p class="affiliation">KT R&amp;D Center</p>
         <p class="status">Under Review</p>
 
         <div class="link-row" aria-label="Project links">
@@ -41,13 +42,17 @@
           <a class="link-button" href="#BibTeX">BibTeX</a>
         </div>
 
-        <figure class="teaser">
-          <img src="static/images/paper-preview.png" alt="Teaser preview for the Cascaded 2D-to-3D project page">
-        </figure>
-
         <p class="summary">
-          <strong>Cascaded 2D-to-3D</strong> reconstructs coherent 3D Gaussians from only two blurry images by progressively combining occlusion-aware 2D guidance and global 3D re-render guidance.
+          <strong>Cascaded 2D-to-3D</strong> reconstructs coherent 3D Gaussians from only two blurry input views. It first establishes reliable local cross-view guidance through occlusion-aware 2D alignment, then elevates it into global 3D re-render guidance using a frozen pose-free 3D Gaussian Splatting backbone.
         </p>
+
+        <figure class="teaser">
+          <div class="teaser-placeholder" hidden>Teaser image coming soon</div>
+          <img src="static/images/teaser.png" alt="Qualitative comparison of Inputs, Ours, CoherentGS, Difix3D+, and GAURA" onerror="this.hidden=true; this.previousElementSibling.hidden=false;">
+          <figcaption>
+            From only two blurry input views, our framework produces sharper details and more coherent novel views than strong sparse-view blurry reconstruction baselines.
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -55,16 +60,7 @@
       <div class="container text-column">
         <h2>Abstract</h2>
         <p>
-          The abstract will be added after review materials are publicly available.
-        </p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container text-column">
-        <h2>Project Page</h2>
-        <p>
-          This repository is reserved as the standalone GitHub Pages project site for the paper. Public links for the paper, supplementary material, code, and related assets will be added when they are available for release.
+          Free-viewpoint 3D scene media is increasingly important for immersive applications, yet practical capture often suffers from extreme view sparsity and motion blur. We study a stringent setting: reconstructing a coherent 3D scene from only two blurry images with known camera intrinsics, without pre-estimated camera poses, auxiliary sharp frames, or per-scene test-time optimization. Our framework cascades occlusion-aware local 2D guidance and global 3D re-render guidance from a frozen pose-free 3D Gaussian Splatting backbone. This design improves restored-view alignment and downstream novel view synthesis under sparse blurry capture.
         </p>
       </div>
     </section>
@@ -85,7 +81,7 @@
   <footer>
     <div class="container text-column">
       <p>
-        This page follows a one-paper, one-repository project page structure and is separate from the personal academic homepage repository.
+        Project page for Cascaded 2D-to-3D Multi-view Consistency.
       </p>
     </div>
   </footer>
