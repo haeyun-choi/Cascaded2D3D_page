@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/css/style.css">
+  <link rel="stylesheet" href="static/css/style.css?v=gallery-v2">
 </head>
 <body>
   <main>
@@ -53,135 +53,188 @@
     </section>
 
     <section class="section gallery-section" id="Qualitative-Gallery">
-      <div class="container media-column">
+      <div class="container gallery-column">
         <h2>Qualitative Gallery</h2>
         <div class="gallery-carousel" aria-roledescription="carousel" aria-label="Scene-based qualitative comparisons">
+          <div class="scene-summary">
+            <span class="current-scene-name">Scene 1</span>
+            <span class="scene-index" aria-live="polite">1 / 5</span>
+          </div>
           <div class="carousel-track" aria-live="polite">
             <article class="gallery-slide is-active" data-scene="1" aria-label="Scene 1 of 5">
               <div class="scene-layout">
-                <div class="scene-inputs">
-                  <div class="media-card input-media-card">
-                    <img class="gallery-image" src="static/gallery/scene01_input1.png" alt="Scene 1 blurry image 1" loading="lazy" decoding="async">
-                    <span class="media-label">Blurry Image 1</span>
-                  </div>
-                  <div class="media-card input-media-card">
-                    <img class="gallery-image" src="static/gallery/scene01_input2.png" alt="Scene 1 blurry image 2" loading="lazy" decoding="async">
-                    <span class="media-label">Blurry Image 2</span>
+                <div class="scene-input-group">
+                  <h3 class="media-group-title">Inputs</h3>
+                  <div class="scene-inputs">
+                    <div class="media-item">
+                      <div class="media-item-header">Blurry Image 1</div>
+                      <div class="media-card input-media-card">
+                        <img class="gallery-image" src="static/gallery/scene01_input1.png" alt="Scene 1 blurry image 1" loading="lazy" decoding="async">
+                      </div>
+                    </div>
+                    <div class="media-item">
+                      <div class="media-item-header">Blurry Image 2</div>
+                      <div class="media-card input-media-card">
+                        <img class="gallery-image" src="static/gallery/scene01_input2.png" alt="Scene 1 blurry image 2" loading="lazy" decoding="async">
+                      </div>
+                    </div>
                   </div>
                 </div>
                 <div class="scene-result">
+                  <div class="result-header">
+                    <h3 class="media-group-title">Rendered Novel View</h3>
+                    <span class="interaction-hint"><strong>Ours</strong> · hover to play</span>
+                  </div>
                   <div class="media-card result-media-card">
                     <video class="gallery-video" poster="static/gallery/scene01_poster.png" muted loop playsinline preload="metadata" aria-label="Scene 1 CasDeblurGS result">
                       <source src="static/gallery/scene01_ours.mp4" type="video/mp4">
                     </video>
-                    <span class="media-label result-label">Ours · hover to play</span>
+                    <span class="video-play-indicator" aria-hidden="true">&#9654;</span>
                   </div>
                 </div>
               </div>
-              <p class="scene-caption">Scene 1</p>
             </article>
 
             <article class="gallery-slide" data-scene="2" aria-label="Scene 2 of 5" hidden>
               <div class="scene-layout">
-                <div class="scene-inputs">
-                  <div class="media-card input-media-card">
-                    <img class="gallery-image" src="static/gallery/scene02_input1.png" alt="Scene 2 blurry image 1" loading="lazy" decoding="async">
-                    <span class="media-label">Blurry Image 1</span>
-                  </div>
-                  <div class="media-card input-media-card">
-                    <img class="gallery-image" src="static/gallery/scene02_input2.png" alt="Scene 2 blurry image 2" loading="lazy" decoding="async">
-                    <span class="media-label">Blurry Image 2</span>
+                <div class="scene-input-group">
+                  <h3 class="media-group-title">Inputs</h3>
+                  <div class="scene-inputs">
+                    <div class="media-item">
+                      <div class="media-item-header">Blurry Image 1</div>
+                      <div class="media-card input-media-card">
+                        <img class="gallery-image" src="static/gallery/scene02_input1.png" alt="Scene 2 blurry image 1" loading="lazy" decoding="async">
+                      </div>
+                    </div>
+                    <div class="media-item">
+                      <div class="media-item-header">Blurry Image 2</div>
+                      <div class="media-card input-media-card">
+                        <img class="gallery-image" src="static/gallery/scene02_input2.png" alt="Scene 2 blurry image 2" loading="lazy" decoding="async">
+                      </div>
+                    </div>
                   </div>
                 </div>
                 <div class="scene-result">
+                  <div class="result-header">
+                    <h3 class="media-group-title">Rendered Novel View</h3>
+                    <span class="interaction-hint"><strong>Ours</strong> · hover to play</span>
+                  </div>
                   <div class="media-card result-media-card">
                     <video class="gallery-video" poster="static/gallery/scene02_poster.png" muted loop playsinline preload="metadata" aria-label="Scene 2 CasDeblurGS result">
                       <source src="static/gallery/scene02_ours.mp4" type="video/mp4">
                     </video>
-                    <span class="media-label result-label">Ours · hover to play</span>
+                    <span class="video-play-indicator" aria-hidden="true">&#9654;</span>
                   </div>
                 </div>
               </div>
-              <p class="scene-caption">Scene 2</p>
             </article>
 
             <article class="gallery-slide" data-scene="3" aria-label="Scene 3 of 5" hidden>
               <div class="scene-layout">
-                <div class="scene-inputs">
-                  <div class="media-card input-media-card">
-                    <img class="gallery-image" src="static/gallery/scene03_input1.png" alt="Scene 3 blurry image 1" loading="lazy" decoding="async">
-                    <span class="media-label">Blurry Image 1</span>
-                  </div>
-                  <div class="media-card input-media-card">
-                    <img class="gallery-image" src="static/gallery/scene03_input2.png" alt="Scene 3 blurry image 2" loading="lazy" decoding="async">
-                    <span class="media-label">Blurry Image 2</span>
+                <div class="scene-input-group">
+                  <h3 class="media-group-title">Inputs</h3>
+                  <div class="scene-inputs">
+                    <div class="media-item">
+                      <div class="media-item-header">Blurry Image 1</div>
+                      <div class="media-card input-media-card">
+                        <img class="gallery-image" src="static/gallery/scene03_input1.png" alt="Scene 3 blurry image 1" loading="lazy" decoding="async">
+                      </div>
+                    </div>
+                    <div class="media-item">
+                      <div class="media-item-header">Blurry Image 2</div>
+                      <div class="media-card input-media-card">
+                        <img class="gallery-image" src="static/gallery/scene03_input2.png" alt="Scene 3 blurry image 2" loading="lazy" decoding="async">
+                      </div>
+                    </div>
                   </div>
                 </div>
                 <div class="scene-result">
+                  <div class="result-header">
+                    <h3 class="media-group-title">Rendered Novel View</h3>
+                    <span class="interaction-hint"><strong>Ours</strong> · hover to play</span>
+                  </div>
                   <div class="media-card result-media-card">
                     <video class="gallery-video" poster="static/gallery/scene03_poster.png" muted loop playsinline preload="metadata" aria-label="Scene 3 CasDeblurGS result">
                       <source src="static/gallery/scene03_ours.mp4" type="video/mp4">
                     </video>
-                    <span class="media-label result-label">Ours · hover to play</span>
+                    <span class="video-play-indicator" aria-hidden="true">&#9654;</span>
                   </div>
                 </div>
               </div>
-              <p class="scene-caption">Scene 3</p>
             </article>
 
             <article class="gallery-slide" data-scene="4" aria-label="Scene 4 of 5" hidden>
               <div class="scene-layout">
-                <div class="scene-inputs">
-                  <div class="media-card input-media-card">
-                    <img class="gallery-image" src="static/gallery/scene04_input1.png" alt="Scene 4 blurry image 1" loading="lazy" decoding="async">
-                    <span class="media-label">Blurry Image 1</span>
-                  </div>
-                  <div class="media-card input-media-card">
-                    <img class="gallery-image" src="static/gallery/scene04_input2.png" alt="Scene 4 blurry image 2" loading="lazy" decoding="async">
-                    <span class="media-label">Blurry Image 2</span>
+                <div class="scene-input-group">
+                  <h3 class="media-group-title">Inputs</h3>
+                  <div class="scene-inputs">
+                    <div class="media-item">
+                      <div class="media-item-header">Blurry Image 1</div>
+                      <div class="media-card input-media-card">
+                        <img class="gallery-image" src="static/gallery/scene04_input1.png" alt="Scene 4 blurry image 1" loading="lazy" decoding="async">
+                      </div>
+                    </div>
+                    <div class="media-item">
+                      <div class="media-item-header">Blurry Image 2</div>
+                      <div class="media-card input-media-card">
+                        <img class="gallery-image" src="static/gallery/scene04_input2.png" alt="Scene 4 blurry image 2" loading="lazy" decoding="async">
+                      </div>
+                    </div>
                   </div>
                 </div>
                 <div class="scene-result">
+                  <div class="result-header">
+                    <h3 class="media-group-title">Rendered Novel View</h3>
+                    <span class="interaction-hint"><strong>Ours</strong> · hover to play</span>
+                  </div>
                   <div class="media-card result-media-card">
                     <video class="gallery-video" poster="static/gallery/scene04_poster.png" muted loop playsinline preload="metadata" aria-label="Scene 4 CasDeblurGS result">
                       <source src="static/gallery/scene04_ours.mp4" type="video/mp4">
                     </video>
-                    <span class="media-label result-label">Ours · hover to play</span>
+                    <span class="video-play-indicator" aria-hidden="true">&#9654;</span>
                   </div>
                 </div>
               </div>
-              <p class="scene-caption">Scene 4</p>
             </article>
 
             <article class="gallery-slide" data-scene="5" aria-label="Scene 5 of 5" hidden>
               <div class="scene-layout">
-                <div class="scene-inputs">
-                  <div class="media-card input-media-card">
-                    <img class="gallery-image" src="static/gallery/scene05_input1.png" alt="Scene 5 blurry image 1" loading="lazy" decoding="async">
-                    <span class="media-label">Blurry Image 1</span>
-                  </div>
-                  <div class="media-card input-media-card">
-                    <img class="gallery-image" src="static/gallery/scene05_input2.png" alt="Scene 5 blurry image 2" loading="lazy" decoding="async">
-                    <span class="media-label">Blurry Image 2</span>
+                <div class="scene-input-group">
+                  <h3 class="media-group-title">Inputs</h3>
+                  <div class="scene-inputs">
+                    <div class="media-item">
+                      <div class="media-item-header">Blurry Image 1</div>
+                      <div class="media-card input-media-card">
+                        <img class="gallery-image" src="static/gallery/scene05_input1.png" alt="Scene 5 blurry image 1" loading="lazy" decoding="async">
+                      </div>
+                    </div>
+                    <div class="media-item">
+                      <div class="media-item-header">Blurry Image 2</div>
+                      <div class="media-card input-media-card">
+                        <img class="gallery-image" src="static/gallery/scene05_input2.png" alt="Scene 5 blurry image 2" loading="lazy" decoding="async">
+                      </div>
+                    </div>
                   </div>
                 </div>
                 <div class="scene-result">
+                  <div class="result-header">
+                    <h3 class="media-group-title">Rendered Novel View</h3>
+                    <span class="interaction-hint"><strong>Ours</strong> · hover to play</span>
+                  </div>
                   <div class="media-card result-media-card">
                     <video class="gallery-video" poster="static/gallery/scene05_poster.png" muted loop playsinline preload="metadata" aria-label="Scene 5 CasDeblurGS result">
                       <source src="static/gallery/scene05_ours.mp4" type="video/mp4">
                     </video>
-                    <span class="media-label result-label">Ours · hover to play</span>
+                    <span class="video-play-indicator" aria-hidden="true">&#9654;</span>
                   </div>
                 </div>
               </div>
-              <p class="scene-caption">Scene 5</p>
             </article>
           </div>
 
           <div class="carousel-controls">
-            <button class="carousel-button carousel-previous" type="button" aria-label="Previous scene">&#8592; Previous</button>
-            <span class="scene-index" aria-live="polite">1 / 5</span>
-            <button class="carousel-button carousel-next" type="button" aria-label="Next scene">Next &#8594;</button>
+            <button class="carousel-button carousel-previous" type="button" aria-label="Previous scene">&#8249;</button>
+            <button class="carousel-button carousel-next" type="button" aria-label="Next scene">&#8250;</button>
           </div>
         </div>
       </div>
@@ -254,6 +307,7 @@
 
       const slides = Array.from(carousel.querySelectorAll(".gallery-slide"));
       const indexText = carousel.querySelector(".scene-index");
+      const sceneName = carousel.querySelector(".current-scene-name");
       const previousButton = carousel.querySelector(".carousel-previous");
       const nextButton = carousel.querySelector(".carousel-next");
       let currentIndex = 0;
@@ -273,6 +327,7 @@
           }
         });
         currentIndex = index;
+        sceneName.textContent = `Scene ${currentIndex + 1}`;
         indexText.textContent = `${currentIndex + 1} / ${slides.length}`;
       };
 
@@ -289,6 +344,14 @@
         video.loop = true;
         video.playsInline = true;
         video.preload = "metadata";
+
+        video.addEventListener("play", () => {
+          video.parentElement.classList.add("is-playing");
+        });
+
+        video.addEventListener("pause", () => {
+          video.parentElement.classList.remove("is-playing");
+        });
 
         video.addEventListener("mouseenter", () => {
           video.play().catch(() => {});
