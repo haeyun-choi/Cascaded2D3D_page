@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/css/style.css?v=gallery-v2">
+  <link rel="stylesheet" href="static/css/style.css?v=gallery-v3">
 </head>
 <body>
   <main>
@@ -83,13 +83,12 @@
                 <div class="scene-result">
                   <div class="result-header">
                     <h3 class="media-group-title">Rendered Novel View</h3>
-                    <span class="interaction-hint"><strong>Ours</strong> · hover to play</span>
+                    <span class="result-name">Ours</span>
                   </div>
                   <div class="media-card result-media-card">
-                    <video class="gallery-video" poster="static/gallery/scene01_poster.png" muted loop playsinline preload="metadata" aria-label="Scene 1 CasDeblurGS result">
+                    <video class="gallery-video" poster="static/gallery/scene01_poster.png" autoplay muted loop playsinline preload="metadata" aria-label="Scene 1 CasDeblurGS result">
                       <source src="static/gallery/scene01_ours.mp4" type="video/mp4">
                     </video>
-                    <span class="video-play-indicator" aria-hidden="true">&#9654;</span>
                   </div>
                 </div>
               </div>
@@ -117,13 +116,12 @@
                 <div class="scene-result">
                   <div class="result-header">
                     <h3 class="media-group-title">Rendered Novel View</h3>
-                    <span class="interaction-hint"><strong>Ours</strong> · hover to play</span>
+                    <span class="result-name">Ours</span>
                   </div>
                   <div class="media-card result-media-card">
-                    <video class="gallery-video" poster="static/gallery/scene02_poster.png" muted loop playsinline preload="metadata" aria-label="Scene 2 CasDeblurGS result">
+                    <video class="gallery-video" poster="static/gallery/scene02_poster.png" autoplay muted loop playsinline preload="metadata" aria-label="Scene 2 CasDeblurGS result">
                       <source src="static/gallery/scene02_ours.mp4" type="video/mp4">
                     </video>
-                    <span class="video-play-indicator" aria-hidden="true">&#9654;</span>
                   </div>
                 </div>
               </div>
@@ -151,13 +149,12 @@
                 <div class="scene-result">
                   <div class="result-header">
                     <h3 class="media-group-title">Rendered Novel View</h3>
-                    <span class="interaction-hint"><strong>Ours</strong> · hover to play</span>
+                    <span class="result-name">Ours</span>
                   </div>
                   <div class="media-card result-media-card">
-                    <video class="gallery-video" poster="static/gallery/scene03_poster.png" muted loop playsinline preload="metadata" aria-label="Scene 3 CasDeblurGS result">
+                    <video class="gallery-video" poster="static/gallery/scene03_poster.png" autoplay muted loop playsinline preload="metadata" aria-label="Scene 3 CasDeblurGS result">
                       <source src="static/gallery/scene03_ours.mp4" type="video/mp4">
                     </video>
-                    <span class="video-play-indicator" aria-hidden="true">&#9654;</span>
                   </div>
                 </div>
               </div>
@@ -185,13 +182,12 @@
                 <div class="scene-result">
                   <div class="result-header">
                     <h3 class="media-group-title">Rendered Novel View</h3>
-                    <span class="interaction-hint"><strong>Ours</strong> · hover to play</span>
+                    <span class="result-name">Ours</span>
                   </div>
                   <div class="media-card result-media-card">
-                    <video class="gallery-video" poster="static/gallery/scene04_poster.png" muted loop playsinline preload="metadata" aria-label="Scene 4 CasDeblurGS result">
+                    <video class="gallery-video" poster="static/gallery/scene04_poster.png" autoplay muted loop playsinline preload="metadata" aria-label="Scene 4 CasDeblurGS result">
                       <source src="static/gallery/scene04_ours.mp4" type="video/mp4">
                     </video>
-                    <span class="video-play-indicator" aria-hidden="true">&#9654;</span>
                   </div>
                 </div>
               </div>
@@ -219,13 +215,12 @@
                 <div class="scene-result">
                   <div class="result-header">
                     <h3 class="media-group-title">Rendered Novel View</h3>
-                    <span class="interaction-hint"><strong>Ours</strong> · hover to play</span>
+                    <span class="result-name">Ours</span>
                   </div>
                   <div class="media-card result-media-card">
-                    <video class="gallery-video" poster="static/gallery/scene05_poster.png" muted loop playsinline preload="metadata" aria-label="Scene 5 CasDeblurGS result">
+                    <video class="gallery-video" poster="static/gallery/scene05_poster.png" autoplay muted loop playsinline preload="metadata" aria-label="Scene 5 CasDeblurGS result">
                       <source src="static/gallery/scene05_ours.mp4" type="video/mp4">
                     </video>
-                    <span class="video-play-indicator" aria-hidden="true">&#9654;</span>
                   </div>
                 </div>
               </div>
@@ -244,7 +239,7 @@
       <div class="container text-column">
         <h2>TL;DR</h2>
         <div class="tldr-callout">
-          CasDeblurGS reconstructs sharp and coherent novel views from only two blurry images by cascading reliable local 2D guidance with global 3D re-render guidance.
+          CasDeblurGS reconstructs a coherent 3D representation from only two blurry input views by cascading reliable local 2D guidance with global 3D re-render guidance, enabling high-quality novel view synthesis.
         </div>
       </div>
     </section>
@@ -252,14 +247,17 @@
     <section class="section method-section" id="Method">
       <div class="container results-column">
         <h2>Method</h2>
+        <p class="method-intro">
+          CasDeblurGS first establishes reliable cross-view correspondences through occlusion-aware local 2D guidance to support deblurring. It then obtains global 3D re-render guidance from a frozen pose-free 3DGS backbone, promoting coherent reconstruction and sharper novel view synthesis.
+        </p>
         <figure class="result-media method-figure">
           <img src="static/images/method.png" alt="Overview of the CasDeblurGS method" loading="lazy" decoding="async">
         </figure>
         <ol class="method-flow">
-          <li>Two blurry input views</li>
-          <li>Occlusion-aware local 2D guidance</li>
-          <li>Pose-free 3D reconstruction and re-render guidance</li>
-          <li>Sharp novel views</li>
+          <li><strong>Inputs</strong><span>Two blurry views provide the only scene observations.</span></li>
+          <li><strong>Local 2D guidance</strong><span>Occlusion-aware cross-view correspondence supports reliable deblurring.</span></li>
+          <li><strong>Global 3D guidance</strong><span>A frozen pose-free 3DGS backbone provides re-render guidance.</span></li>
+          <li><strong>Coherent reconstruction</strong><span>Cascaded guidance produces coherent 3D Gaussians and sharper novel views.</span></li>
         </ol>
       </div>
     </section>
@@ -329,6 +327,10 @@
         currentIndex = index;
         sceneName.textContent = `Scene ${currentIndex + 1}`;
         indexText.textContent = `${currentIndex + 1} / ${slides.length}`;
+        const activeVideo = slides[currentIndex].querySelector("video.gallery-video");
+        if (activeVideo) {
+          activeVideo.play().catch(() => {});
+        }
       };
 
       previousButton.addEventListener("click", () => {
@@ -344,32 +346,6 @@
         video.loop = true;
         video.playsInline = true;
         video.preload = "metadata";
-
-        video.addEventListener("play", () => {
-          video.parentElement.classList.add("is-playing");
-        });
-
-        video.addEventListener("pause", () => {
-          video.parentElement.classList.remove("is-playing");
-        });
-
-        video.addEventListener("mouseenter", () => {
-          video.play().catch(() => {});
-        });
-
-        video.addEventListener("mouseleave", () => {
-          stopVideo(video);
-        });
-
-        video.addEventListener("click", () => {
-          if (window.matchMedia("(hover: none)").matches) {
-            if (video.paused) {
-              video.play().catch(() => {});
-            } else {
-              video.pause();
-            }
-          }
-        });
       });
 
       showSlide(0);
