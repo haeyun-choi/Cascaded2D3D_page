@@ -52,16 +52,99 @@
       </div>
     </section>
 
-    <section class="section video-section" id="Video-Overview">
+    <section class="section gallery-section" id="Qualitative-Gallery">
       <div class="container media-column">
-        <h2>Video Overview</h2>
-        <!-- Future video path: static/videos/qualitative_overview.mp4 -->
-        <div class="video-placeholder" role="img" aria-label="Qualitative Comparison Video coming soon">
-          <div class="play-icon" aria-hidden="true"></div>
-          <p class="placeholder-title">Qualitative Comparison Video</p>
-          <p class="placeholder-subtitle">Coming soon</p>
+        <h2>Qualitative Gallery</h2>
+        <div class="gallery-carousel" aria-roledescription="carousel" aria-label="Scene-based qualitative comparisons">
+          <div class="gallery-slides" aria-live="polite">
+            <!-- Scene 1 future assets:
+              static/gallery/scene01_input1.png
+              static/gallery/scene01_input2.png
+              static/gallery/scene01_ours.mp4
+              static/gallery/scene01_poster.png
+            -->
+            <article class="gallery-slide is-active" data-scene="1" aria-label="Scene 1 of 3">
+              <div class="scene-layout">
+                <div class="scene-inputs">
+                  <div class="media-card input-placeholder">
+                    <span class="media-label">Blurry Image 1</span>
+                  </div>
+                  <div class="media-card input-placeholder">
+                    <span class="media-label">Blurry Image 2</span>
+                  </div>
+                </div>
+                <div class="scene-result">
+                  <div class="media-card result-placeholder">
+                    <span class="result-name">Ours</span>
+                    <span class="play-hint">hover to play</span>
+                    <span class="coming-soon">Video coming soon</span>
+                  </div>
+                </div>
+              </div>
+              <p class="scene-caption">Scene 1</p>
+            </article>
+
+            <!-- Scene 2 future assets:
+              static/gallery/scene02_input1.png
+              static/gallery/scene02_input2.png
+              static/gallery/scene02_ours.mp4
+              static/gallery/scene02_poster.png
+            -->
+            <article class="gallery-slide" data-scene="2" aria-label="Scene 2 of 3" hidden>
+              <div class="scene-layout">
+                <div class="scene-inputs">
+                  <div class="media-card input-placeholder">
+                    <span class="media-label">Blurry Image 1</span>
+                  </div>
+                  <div class="media-card input-placeholder">
+                    <span class="media-label">Blurry Image 2</span>
+                  </div>
+                </div>
+                <div class="scene-result">
+                  <div class="media-card result-placeholder">
+                    <span class="result-name">Ours</span>
+                    <span class="play-hint">hover to play</span>
+                    <span class="coming-soon">Video coming soon</span>
+                  </div>
+                </div>
+              </div>
+              <p class="scene-caption">Scene 2</p>
+            </article>
+
+            <!-- Scene 3 future assets:
+              static/gallery/scene03_input1.png
+              static/gallery/scene03_input2.png
+              static/gallery/scene03_ours.mp4
+              static/gallery/scene03_poster.png
+            -->
+            <article class="gallery-slide" data-scene="3" aria-label="Scene 3 of 3" hidden>
+              <div class="scene-layout">
+                <div class="scene-inputs">
+                  <div class="media-card input-placeholder">
+                    <span class="media-label">Blurry Image 1</span>
+                  </div>
+                  <div class="media-card input-placeholder">
+                    <span class="media-label">Blurry Image 2</span>
+                  </div>
+                </div>
+                <div class="scene-result">
+                  <div class="media-card result-placeholder">
+                    <span class="result-name">Ours</span>
+                    <span class="play-hint">hover to play</span>
+                    <span class="coming-soon">Video coming soon</span>
+                  </div>
+                </div>
+              </div>
+              <p class="scene-caption">Scene 3</p>
+            </article>
+          </div>
+
+          <div class="carousel-controls">
+            <button class="carousel-button carousel-previous" type="button" aria-label="Previous scene">&#8592; Previous</button>
+            <span class="scene-index" aria-live="polite">1 / 3</span>
+            <button class="carousel-button carousel-next" type="button" aria-label="Next scene">Next &#8594;</button>
+          </div>
         </div>
-        <p class="future-note">Qualitative video will be added after final export.</p>
       </div>
     </section>
 
@@ -124,5 +207,70 @@
       <p>Project page for CasDeblurGS.</p>
     </div>
   </footer>
+  <script>
+    (() => {
+      const carousel = document.querySelector(".gallery-carousel");
+      if (!carousel) return;
+
+      const slides = Array.from(carousel.querySelectorAll(".gallery-slide"));
+      const indexText = carousel.querySelector(".scene-index");
+      const previousButton = carousel.querySelector(".carousel-previous");
+      const nextButton = carousel.querySelector(".carousel-next");
+      let currentIndex = 0;
+
+      const stopVideo = (video) => {
+        video.pause();
+        video.currentTime = 0;
+      };
+
+      const showSlide = (index) => {
+        slides.forEach((slide, slideIndex) => {
+          const isActive = slideIndex === index;
+          slide.hidden = !isActive;
+          slide.classList.toggle("is-active", isActive);
+          if (!isActive) {
+            slide.querySelectorAll("video.gallery-video").forEach(stopVideo);
+          }
+        });
+        currentIndex = index;
+        indexText.textContent = `${currentIndex + 1} / ${slides.length}`;
+      };
+
+      previousButton.addEventListener("click", () => {
+        showSlide((currentIndex - 1 + slides.length) % slides.length);
+      });
+
+      nextButton.addEventListener("click", () => {
+        showSlide((currentIndex + 1) % slides.length);
+      });
+
+      carousel.querySelectorAll("video.gallery-video").forEach((video) => {
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.preload = "metadata";
+
+        video.addEventListener("mouseenter", () => {
+          video.play().catch(() => {});
+        });
+
+        video.addEventListener("mouseleave", () => {
+          stopVideo(video);
+        });
+
+        video.addEventListener("click", () => {
+          if (window.matchMedia("(hover: none)").matches) {
+            if (video.paused) {
+              video.play().catch(() => {});
+            } else {
+              video.pause();
+            }
+          }
+        });
+      });
+
+      showSlide(0);
+    })();
+  </script>
 </body>
 </html>

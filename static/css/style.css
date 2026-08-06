@@ -197,53 +197,156 @@ a.link-button:focus-visible {
   padding: 58px 0;
 }
 
-.video-section,
+.gallery-section,
 .results-section {
   background: var(--light);
 }
 
-.video-placeholder {
+.gallery-carousel {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(31, 41, 51, 0.08);
+}
+
+.gallery-slide[hidden] {
+  display: none;
+}
+
+.gallery-slide.is-active {
+  animation: gallery-fade 180ms ease-out;
+}
+
+@keyframes gallery-fade {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.scene-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.45fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.scene-inputs {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+
+.scene-result {
+  min-width: 0;
+}
+
+.media-card {
+  position: relative;
   display: flex;
-  aspect-ratio: 16 / 9;
   width: 100%;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  border: 1px solid #313944;
-  border-radius: var(--radius);
-  background: linear-gradient(145deg, #20262d, #11161b);
-  box-shadow: 0 14px 36px rgba(25, 32, 40, 0.16);
-  color: #ffffff;
+  border-radius: 9px;
   text-align: center;
 }
 
-.play-icon {
-  width: 0;
-  height: 0;
-  margin: 0 0 18px 7px;
-  border-top: 19px solid transparent;
-  border-bottom: 19px solid transparent;
-  border-left: 29px solid #ffffff;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+.input-placeholder {
+  min-height: 128px;
+  border: 1px dashed #aeb8c2;
+  background: linear-gradient(145deg, #eef1f4, #e3e7eb);
+  color: #5b6671;
 }
 
-.placeholder-title {
-  margin-bottom: 3px;
-  font-size: clamp(1.15rem, 3vw, 1.55rem);
+.result-placeholder {
+  aspect-ratio: 16 / 9;
+  min-height: 268px;
+  flex-direction: column;
+  border: 1px solid #343d46;
+  background: linear-gradient(145deg, #242b32, #14191e);
+  color: #ffffff;
+}
+
+.gallery-video,
+.gallery-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-label,
+.result-name {
+  font-size: 0.92rem;
   font-weight: 600;
 }
 
-.placeholder-subtitle {
-  margin-bottom: 0;
-  color: #bfc8d1;
-  font-size: 0.95rem;
+.result-name {
+  font-size: 1.2rem;
 }
 
-.future-note {
-  margin: 11px 0 0;
-  color: var(--muted);
+.play-hint {
+  margin-top: 3px;
+  color: #d7dee5;
+  font-size: 0.82rem;
+}
+
+.coming-soon {
+  margin-top: 16px;
+  color: #9faab4;
   font-size: 0.85rem;
+}
+
+.scene-caption {
+  margin: 14px 0 0;
+  color: var(--text);
+  font-size: 0.96rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.carousel-controls {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.carousel-button {
+  width: max-content;
+  min-height: 36px;
+  padding: 7px 14px;
+  border: 1px solid #cbd3db;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #344251;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.carousel-button:hover,
+.carousel-button:focus-visible {
+  border-color: #8fa2b5;
+  background: #f3f6f9;
+}
+
+.carousel-next {
+  justify-self: end;
+}
+
+.scene-index {
+  min-width: 48px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
   text-align: center;
 }
 
@@ -405,6 +508,23 @@ footer p {
   .method-flow {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .scene-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .scene-inputs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+  }
+
+  .input-placeholder {
+    min-height: 150px;
+  }
+
+  .result-placeholder {
+    min-height: 0;
+  }
 }
 
 @media (max-width: 520px) {
@@ -442,6 +562,28 @@ footer p {
 
   .results-placeholder {
     min-height: 190px;
+  }
+
+  .gallery-carousel {
+    padding: 10px;
+  }
+
+  .scene-inputs {
+    grid-template-columns: 1fr;
+  }
+
+  .input-placeholder {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+
+  .carousel-controls {
+    gap: 7px;
+  }
+
+  .carousel-button {
+    padding: 7px 10px;
+    font-size: 0.78rem;
   }
 
   pre {
