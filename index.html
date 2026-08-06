@@ -3,42 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Project page for Cascaded 2D-to-3D Multi-view Consistency for 3D Gaussian Splatting from Two Blurry Images.">
-  <meta name="keywords" content="3D Gaussian Splatting, multi-view consistency, deblurring, blurry images, 2D-to-3D">
-  <meta property="og:title" content="Cascaded 2D-to-3D Multi-view Consistency">
-  <meta property="og:description" content="Under-review project page for 3D Gaussian Splatting from two blurry images.">
+  <meta name="description" content="Project page for CasDeblurGS, accepted to ECCVW 2026.">
+  <meta name="keywords" content="CasDeblurGS, 3D Gaussian Splatting, multi-view consistency, deblurring, blurry images, 2D-to-3D">
+  <meta property="og:title" content="CasDeblurGS: Cascaded 2D-to-3D Multi-view Consistency for 3D Gaussian Splatting from Two Blurry Images">
+  <meta property="og:description" content="Project page for CasDeblurGS, accepted to ECCVW 2026.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="static/images/teaser.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Cascaded 2D-to-3D Multi-view Consistency">
-  <meta name="twitter:description" content="Under-review project page for 3D Gaussian Splatting from two blurry images.">
+  <meta name="twitter:title" content="CasDeblurGS: Cascaded 2D-to-3D Multi-view Consistency for 3D Gaussian Splatting from Two Blurry Images">
+  <meta name="twitter:description" content="Project page for CasDeblurGS, accepted to ECCVW 2026.">
   <meta name="twitter:image" content="static/images/teaser.png">
-  <title>Cascaded 2D-to-3D Multi-view Consistency</title>
+  <title>CasDeblurGS: Cascaded 2D-to-3D Multi-view Consistency for 3D Gaussian Splatting from Two Blurry Images</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="static/css/style.css">
 </head>
 <body>
   <main>
     <section class="paper-header">
       <div class="container narrow">
-        <h1>Cascaded 2D-to-3D Multi-view Consistency for 3D Gaussian Splatting from Two Blurry Images</h1>
+        <h1>CasDeblurGS: Cascaded 2D-to-3D Multi-view Consistency for 3D Gaussian Splatting from Two Blurry Images</h1>
 
         <p class="authors">
-          <a class="author-link" href="https://haeyun-choi.github.io/" target="_blank" rel="noopener">Haeyun Choi*<sup>1</sup>,<sup>2</sup></a>,
-          <span>MinHyuk Jang*<sup>1</sup></span>,
-          <span>I-Gil Kim<sup>1</sup></span>
+          <span><a class="author-link" href="https://haeyun-choi.github.io/" target="_blank" rel="noopener">Haeyun Choi</a>*<sup>1</sup></span>,
+          <span>MinHyuk Jang*<sup>2</sup></span>,
+          <span>I-Gil Kim<sup>2</sup></span>
         </p>
 
-        <p class="affiliation">* Equal contribution</p>
-        <p class="affiliation"><sup>1</sup> KT R&amp;D Center, <sup>2</sup> University of Virginia</p>
-        <p class="status">Under Review</p>
+        <p class="contribution">* Equal contribution</p>
+        <p class="affiliation"><sup>1</sup> University of Virginia, <sup>2</sup> KT R&amp;D Center</p>
+        <p class="status">ECCVW 2026</p>
 
         <div class="link-row" aria-label="Project links">
-          <span class="link-button disabled">Paper Coming Soon</span>
-          <span class="link-button disabled">Supplementary Coming Soon</span>
-          <span class="link-button disabled">Code Coming Soon</span>
+          <span class="link-button disabled" aria-disabled="true">Paper Coming Soon</span>
+          <span class="link-button disabled" aria-disabled="true">Supplementary Coming Soon</span>
+          <span class="link-button disabled" aria-disabled="true">Code Coming Soon</span>
           <a class="link-button" href="#BibTeX">BibTeX</a>
         </div>
 
@@ -52,23 +52,68 @@
       </div>
     </section>
 
-    <section class="abstract-block" id="Abstract">
-      <div class="container text-column">
-        <h2>Abstract</h2>
-        <p>
-          Free-viewpoint 3D scene media is increasingly important for immersive applications, yet practical capture often suffers from extreme view sparsity and motion blur. We study a stringent setting: reconstructing a coherent 3D scene from only two blurry images with known camera intrinsics, without pre-estimated camera poses, auxiliary sharp frames, or per-scene test-time optimization. Our framework cascades occlusion-aware local 2D guidance and global 3D re-render guidance from a frozen pose-free 3D Gaussian Splatting backbone. This design improves restored-view alignment and downstream novel view synthesis under sparse blurry capture.
-        </p>
+    <section class="section video-section" id="Video-Overview">
+      <div class="container media-column">
+        <h2>Video Overview</h2>
+        <!-- Future video path: static/videos/qualitative_overview.mp4 -->
+        <div class="video-placeholder" role="img" aria-label="Qualitative Comparison Video coming soon">
+          <div class="play-icon" aria-hidden="true"></div>
+          <p class="placeholder-title">Qualitative Comparison Video</p>
+          <p class="placeholder-subtitle">Coming soon</p>
+        </div>
+        <p class="future-note">Qualitative video will be added after final export.</p>
       </div>
     </section>
 
-    <section class="section" id="BibTeX">
+    <section class="section tldr-section" id="TLDR">
+      <div class="container text-column">
+        <h2>TL;DR</h2>
+        <div class="tldr-callout">
+          CasDeblurGS reconstructs sharp and coherent novel views from only two blurry images by cascading reliable local 2D guidance with global 3D re-render guidance.
+        </div>
+      </div>
+    </section>
+
+    <section class="section method-section" id="Method">
+      <div class="container">
+        <h2>Method</h2>
+        <div class="method-placeholder">Method figure coming soon</div>
+        <ol class="method-flow">
+          <li>Two blurry input views</li>
+          <li>Occlusion-aware local 2D guidance</li>
+          <li>Pose-free 3D reconstruction and re-render guidance</li>
+          <li>Sharp novel views</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section results-section" id="Quantitative-Results">
+      <div class="container text-column">
+        <h2>Quantitative Results</h2>
+        <div class="results-placeholder table-placeholder">Quantitative comparison table coming soon.</div>
+      </div>
+    </section>
+
+    <section class="section qualitative-section" id="Qualitative-Results">
+      <div class="container media-column">
+        <h2>Qualitative Results</h2>
+        <div class="qualitative-placeholder">
+          <div class="placeholder-tile" aria-hidden="true"></div>
+          <div class="placeholder-tile" aria-hidden="true"></div>
+          <div class="placeholder-tile" aria-hidden="true"></div>
+          <p>Additional qualitative comparisons coming soon.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section bibtex-section" id="BibTeX">
       <div class="container text-column">
         <h2>BibTeX</h2>
-        <pre><code>@article{cascaded2d3d2026,
-  title  = {Cascaded 2D-to-3D Multi-view Consistency for 3D Gaussian Splatting from Two Blurry Images},
-  author = {Choi, Haeyun and Jang, MinHyuk and Kim, I-Gil},
-  year   = {2026},
-  note   = {Under review}
+        <pre><code>@inproceedings{choi2026casdeblurgs,
+  title     = {CasDeblurGS: Cascaded 2D-to-3D Multi-view Consistency for 3D Gaussian Splatting from Two Blurry Images},
+  author    = {Choi, Haeyun and Jang, MinHyuk and Kim, I-Gil},
+  booktitle = {ECCV Workshop on Computer Vision for Multimedia Spatial Intelligence through Time},
+  year      = {2026}
 }</code></pre>
       </div>
     </section>
@@ -76,9 +121,7 @@
 
   <footer>
     <div class="container text-column">
-      <p>
-        Project page for Cascaded 2D-to-3D Multi-view Consistency.
-      </p>
+      <p>Project page for CasDeblurGS.</p>
     </div>
   </footer>
 </body>
