@@ -248,16 +248,16 @@
       <div class="container results-column">
         <h2>Method</h2>
         <p class="method-intro">
-          CasDeblurGS first establishes reliable cross-view correspondences through occlusion-aware local 2D guidance to support deblurring. It then obtains global 3D re-render guidance from a frozen pose-free 3DGS backbone, promoting coherent reconstruction and sharper novel view synthesis.
+          CasDeblurGS progressively converts two blurry, pose-free inputs into reliable local 2D and global 3D guidance. Occlusion-aware cross-view correspondence first produces consistent intermediate restorations, which are then lifted into a provisional 3D representation and re-rendered for final restoration. The refined views are finally reconstructed into coherent 3D Gaussians for novel-view synthesis.
         </p>
         <figure class="result-media method-figure">
           <img src="static/images/method.png" alt="Overview of the CasDeblurGS method" loading="lazy" decoding="async">
         </figure>
         <ol class="method-flow">
-          <li><strong>Inputs</strong><span>Two blurry views provide the only scene observations.</span></li>
-          <li><strong>Local 2D guidance</strong><span>Occlusion-aware cross-view correspondence supports reliable deblurring.</span></li>
-          <li><strong>Global 3D guidance</strong><span>A frozen pose-free 3DGS backbone provides re-render guidance.</span></li>
-          <li><strong>Coherent reconstruction</strong><span>Cascaded guidance produces coherent 3D Gaussians and sharper novel views.</span></li>
+          <li><strong>Pose-free Inputs</strong><span>Two blurry images and known intrinsics are used without pre-estimated camera poses.</span></li>
+          <li><strong>Local 2D Guidance</strong><span>OCGM stabilizes the views, validates bidirectional RAFT flow, and forms masked cross-view warps for reliable deblurring.</span></li>
+          <li><strong>Global 3D Guidance</strong><span>A frozen pose-free 3DGS backbone builds a provisional representation and re-renders dense scene-level guidance for final restoration.</span></li>
+          <li><strong>Final 3D Representation</strong><span>The final restored views are reconstructed into coherent 3D Gaussians for novel-view synthesis, without test-time optimization.</span></li>
         </ol>
       </div>
     </section>
